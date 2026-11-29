@@ -19,7 +19,7 @@ jobs:
           node-version: "22"
           cache: yarn
       - run: yarn install --immutable
-      - run: yarn run check
+      - run: yarn lint && yarn typecheck && yarn test && yarn build
 
   publish:
     needs: check
@@ -55,6 +55,6 @@ jobs:
 
       - name: Publish to GitHub Packages
         if: steps.gate.outputs.publish == 'true'
-        run: npm publish --registry https://npm.pkg.github.com
+        run: npm publish --access public --registry https://npm.pkg.github.com
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
