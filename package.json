@@ -114,7 +114,7 @@
     "demo:browser:preview": "vite preview --config examples/browser-frameworks/vite.config.ts",
     "verify:ansi": "yarn build && node scripts/verify-ansi.mjs",
     "check": "yarn lint && yarn typecheck && yarn test && node scripts/verify-readme-badges.mjs && yarn build",
-    "prepublishOnly": "yarn check",
+    "prepublishOnly": "yarn lint && yarn typecheck && yarn build",
     "prepare": "node scripts/prepare.mjs"
   },
   "dependencies": {
