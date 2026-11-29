@@ -58,6 +58,6 @@ jobs:
       - run: yarn lint && yarn typecheck && yarn test && yarn build
 
       - name: Publish to GitHub Packages
-        run: npm publish --access public --registry https://npm.pkg.github.com
+        run: npm publish --ignore-scripts --access public --registry https://npm.pkg.github.com
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
